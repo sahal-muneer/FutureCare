@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – FutureCare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="logo-icon lg"><i class="fa-solid fa-heart-pulse"></i></div>
+      <span class="brand-name wh">Future<span class="brand-accent-wh">Care</span></span>
+    </div>
+    <h2>Your health journey starts here.</h2>
+    <p>Access premium medical equipment in Qatar — no prescription needed.</p>
+    <ul class="auth-perks">
+      <li><i class="fa-solid fa-check-circle"></i> 500+ certified products</li>
+      <li><i class="fa-solid fa-check-circle"></i> Doorstep delivery in Qatar</li>
+      <li><i class="fa-solid fa-check-circle"></i> 24/7 healthcare support</li>
+      <li><i class="fa-solid fa-check-circle"></i> Easy returns & warranty</li>
+    </ul>
+  </div>
+
+  <div class="auth-right">
+    <!-- Tab Toggle -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="showTab('login')">Login</button>
+      <button class="auth-tab" id="signupTab" onclick="showTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+      <h3>Welcome Back!</h3>
+      <p class="form-sub">Sign in to your account</p>
+
+      <div class="form-group">
+        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-lock"></i> Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="loginPassword" placeholder="Enter your password" required/>
+          <i class="fa-solid fa-eye toggle-pass" onclick="togglePass('loginPassword', this)"></i>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="checkbox-label"><input type="checkbox"/> Remember me</label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-primary full-width">Login <i class="fa-solid fa-arrow-right"></i></button>
+
+      <div class="divider"><span>or</span></div>
+
+      <button type="button" class="btn-guest" onclick="guestLogin()">
+        <i class="fa-solid fa-user-clock"></i> Continue as Guest
+      </button>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form class="auth-form hidden" id="signupForm" onsubmit="handleSignup(event)">
+      <h3>Create Account</h3>
+      <p class="form-sub">Join FutureCare today</p>
+
+      <div class="form-group">
+        <label><i class="fa-solid fa-user"></i> Full Name</label>
+        <input type="text" id="signupName" placeholder="Your full name" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-phone"></i> Phone Number</label>
+        <input type="tel" id="signupPhone" placeholder="+974 XXXX XXXX"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-lock"></i> Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="signupPassword" placeholder="Min. 6 characters" required/>
+          <i class="fa-solid fa-eye toggle-pass" onclick="togglePass('signupPassword', this)"></i>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary full-width">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+
+      <div class="divider"><span>or</span></div>
+      <button type="button" class="btn-guest" onclick="guestLogin()">
+        <i class="fa-solid fa-user-clock"></i> Continue as Guest
+      </button>
+    </form>
+
+    <p class="auth-note">By continuing, you agree to FutureCare's Terms & Privacy Policy.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function showTab(tab) {
+    document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+    document.getElementById('signupForm').classList.toggle('hidden', tab !== 'signup');
+    document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+    document.getElementById('signupTab').classList.toggle('active', tab === 'signup');
+  }
+
+  function togglePass(id, el) {
+    const inp = document.getElementById(id);
+    if (inp.type === 'password') { inp.type = 'text'; el.classList.replace('fa-eye','fa-eye-slash'); }
+    else { inp.type = 'password'; el.classList.replace('fa-eye-slash','fa-eye'); }
+  }
+
+  function getRedirect() {
+    const r = localStorage.getItem('fcRedirectAfterLogin');
+    localStorage.removeItem('fcRedirectAfterLogin');
+    return r || 'index.html';
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const name = email.split('@')[0];
+    localStorage.setItem('fcUser', JSON.stringify({ name, email, type: 'user' }));
+    window.location.href = getRedirect();
+  }
+
+  function handleSignup(e) {
+    e.preventDefault();
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    localStorage.setItem('fcUser', JSON.stringify({ name, email, type: 'user' }));
+    window.location.href = getRedirect();
+  }
+
+  function guestLogin() {
+    localStorage.setItem('fcUser', JSON.stringify({ name: 'Guest', email: '', type: 'guest' }));
+    localStorage.removeItem('fcRedirectAfterLogin');
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>

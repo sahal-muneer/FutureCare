@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – FutureCare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+    <span class="brand-name"><a href="index.html" style="text-decoration:none;color:inherit;">Future<span class="brand-accent">Care</span></a></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html" class="active">Products</a></li>
+    <li><a href="orders.html">My Orders</a></li>
+    <li><a href="cart.html" class="cart-link">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a></li>
+    <li id="authNavItem"><a href="login.html" class="btn-nav-login">Login</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<div class="page-hero mini">
+  <h1><i class="fa-solid fa-stethoscope"></i> All Products</h1>
+  <p>Quality medical equipment – no prescription required</p>
+</div>
+
+<section class="products-page">
+  <aside class="filters">
+    <h3><i class="fa-solid fa-filter"></i> Filter</h3>
+    <div class="filter-group">
+      <label>Category</label>
+      <select id="catFilter">
+        <option value="all">All Categories</option>
+        <option value="mobility">Mobility Aids</option>
+        <option value="respiratory">Respiratory</option>
+        <option value="monitoring">Monitoring</option>
+        <option value="ortho">Orthopedic</option>
+        <option value="homecare">Home Care</option>
+        <option value="firstaid">First Aid</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Price Range (QAR)</label>
+      <input type="range" id="priceRange" min="0" max="5000" value="5000" step="100"/>
+      <div class="price-display">Up to <strong id="priceVal">5000</strong> QAR</div>
+    </div>
+    <div class="filter-group">
+      <label>Sort By</label>
+      <select id="sortFilter">
+        <option value="default">Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name A-Z</option>
+      </select>
+    </div>
+    <button class="btn-primary full-width" onclick="applyFilters()">Apply Filters</button>
+  </aside>
+
+  <div class="products-content">
+    <div class="products-toolbar">
+      <p id="productCount">Showing all products</p>
+      <input type="text" id="searchInput" placeholder="🔍 Search products..." oninput="applyFilters()"/>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i> <span id="toastMsg"></span></div>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 FutureCare. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  updateCartBadge();
+  updateAuthNav();
+  renderAllProducts();
+
+  document.getElementById('priceRange').addEventListener('input', function(){
+    document.getElementById('priceVal').textContent = this.value;
+  });
+
+  // Read URL param
+  const urlParams = new URLSearchParams(window.location.search);
+  const cat = urlParams.get('cat');
+  if(cat){ document.getElementById('catFilter').value = cat; applyFilters(); }
+</script>
+</body>
+</html>

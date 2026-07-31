@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Placed! – FutureCare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+    <span class="brand-name"><a href="index.html" style="text-decoration:none;color:inherit;">Future<span class="brand-accent">Care</span></a></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="orders.html">My Orders</a></li>
+    <li><a href="cart.html" class="cart-link">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a></li>
+    <li id="authNavItem"><a href="login.html" class="btn-nav-login">Login</a></li>
+  </ul>
+</nav>
+
+<section class="success-page">
+  <div class="success-card">
+    <div class="success-animation">
+      <div class="success-ring"></div>
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+    </div>
+    <h1>Order Placed Successfully!</h1>
+    <p class="success-sub">Thank you for shopping with <strong>FutureCare</strong>. Your medical equipment is on its way!</p>
+
+    <div class="order-details-card" id="orderDetailsCard"></div>
+
+    <div class="delivery-tracker">
+      <h3><i class="fa-solid fa-truck"></i> Delivery Status</h3>
+      <div class="tracker-steps">
+        <div class="tracker-step done">
+          <div class="step-dot"><i class="fa-solid fa-check"></i></div>
+          <div class="step-info"><strong>Order Confirmed</strong><span>Just now</span></div>
+        </div>
+        <div class="tracker-step active">
+          <div class="step-dot"><i class="fa-solid fa-box"></i></div>
+          <div class="step-info"><strong>Processing</strong><span>Being packed</span></div>
+        </div>
+        <div class="tracker-step">
+          <div class="step-dot"><i class="fa-solid fa-truck"></i></div>
+          <div class="step-info"><strong>Out for Delivery</strong><span>Soon</span></div>
+        </div>
+        <div class="tracker-step">
+          <div class="step-dot"><i class="fa-solid fa-house"></i></div>
+          <div class="step-info"><strong>Delivered</strong><span>Est. 2–3 days</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-actions">
+      <a href="orders.html" class="btn-primary"><i class="fa-solid fa-list-check"></i> View My Orders</a>
+      <a href="products.html" class="btn-secondary"><i class="fa-solid fa-store"></i> Continue Shopping</a>
+    </div>
+
+    <div class="support-note">
+      <i class="fa-solid fa-headset"></i>
+      Need help? Call us at <strong>+974 4000 0000</strong> or email <strong>support@futurecare.qa</strong>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 FutureCare. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  updateCartBadge();
+  updateAuthNav();
+  showLastOrder();
+</script>
+</body>
+</html>

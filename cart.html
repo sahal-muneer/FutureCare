@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart – FutureCare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+    <span class="brand-name"><a href="index.html" style="text-decoration:none;color:inherit;">Future<span class="brand-accent">Care</span></a></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="orders.html">My Orders</a></li>
+    <li><a href="cart.html" class="cart-link active">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a></li>
+    <li id="authNavItem"><a href="login.html" class="btn-nav-login">Login</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<div class="page-hero mini">
+  <h1><i class="fa-solid fa-cart-shopping"></i> Your Cart</h1>
+  <p>Review your selected items before checkout</p>
+</div>
+
+<section class="cart-page">
+  <div class="cart-items" id="cartItems">
+    <!-- Rendered by JS -->
+  </div>
+  <div class="cart-summary" id="cartSummary">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 FutureCare. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  updateCartBadge();
+  updateAuthNav();
+  renderCart();
+</script>
+</body>
+</html>

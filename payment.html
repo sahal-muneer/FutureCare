@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment – FutureCare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+    <span class="brand-name"><a href="index.html" style="text-decoration:none;color:inherit;">Future<span class="brand-accent">Care</span></a></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="orders.html">My Orders</a></li>
+    <li><a href="cart.html" class="cart-link">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a></li>
+    <li id="authNavItem"><a href="login.html" class="btn-nav-login">Login</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<div class="page-hero mini">
+  <h1><i class="fa-solid fa-credit-card"></i> Secure Checkout</h1>
+  <p>Complete your order safely</p>
+</div>
+
+<section class="payment-page">
+  <!-- Order Summary -->
+  <div class="order-summary-box">
+    <h3><i class="fa-solid fa-receipt"></i> Order Summary</h3>
+    <div id="paymentSummaryItems"></div>
+    <div class="summary-totals" id="paymentTotals"></div>
+  </div>
+
+  <!-- Payment Form -->
+  <div class="payment-form-box">
+    <!-- Delivery Info -->
+    <div class="form-section">
+      <h3><i class="fa-solid fa-location-dot"></i> Delivery Address</h3>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="dlvName" placeholder="Your name" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="dlvPhone" placeholder="+974 XXXX XXXX" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" id="dlvAddress" placeholder="Street, Building, Flat No." required/>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" id="dlvCity" placeholder="Doha" value="Doha"/>
+        </div>
+        <div class="form-group">
+          <label>Zone / Area</label>
+          <input type="text" id="dlvZone" placeholder="Zone / Area"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="form-section">
+      <h3><i class="fa-solid fa-wallet"></i> Payment Method</h3>
+      <div class="payment-tabs">
+        <button class="pay-tab active" onclick="switchPay('upi', this)"><i class="fa-solid fa-mobile-screen-button"></i> UPI</button>
+        <button class="pay-tab" onclick="switchPay('card', this)"><i class="fa-solid fa-credit-card"></i> Card</button>
+        <button class="pay-tab" onclick="switchPay('cod', this)"><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</button>
+      </div>
+
+      <!-- UPI -->
+      <div class="pay-panel" id="panel-upi">
+        <div class="upi-box">
+          <div class="qr-placeholder">
+            <i class="fa-solid fa-qrcode"></i>
+            <p>Scan QR to Pay</p>
+          </div>
+          <div class="upi-divider"><span>OR</span></div>
+          <div class="form-group">
+            <label>Enter UPI ID</label>
+            <input type="text" id="upiId" placeholder="yourname@upi"/>
+          </div>
+          <div class="upi-apps">
+            <div class="upi-app"><i class="fa-brands fa-google-pay" style="color:#4285F4"></i><span>GPay</span></div>
+            <div class="upi-app"><span style="color:#5f259f;font-weight:800;font-size:18px">Ph</span><span>PhonePe</span></div>
+            <div class="upi-app"><i class="fa-solid fa-p" style="color:#002970"></i><span>BHIM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="pay-panel hidden" id="panel-card">
+        <div class="card-preview" id="cardPreview">
+          <div class="card-chip"><i class="fa-solid fa-microchip"></i></div>
+          <div class="card-number-preview" id="cardNumPreview">•••• •••• •••• ••••</div>
+          <div class="card-bottom">
+            <div><p>Card Holder</p><span id="cardHolderPreview">YOUR NAME</span></div>
+            <div><p>Expires</p><span id="cardExpPreview">MM/YY</span></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" id="cardNum" maxlength="19" placeholder="1234 5678 9012 3456" oninput="formatCard(this); document.getElementById('cardNumPreview').textContent = this.value || '•••• •••• •••• ••••'"/>
+        </div>
+        <div class="form-group">
+          <label>Card Holder Name</label>
+          <input type="text" id="cardHolder" placeholder="As on card" oninput="document.getElementById('cardHolderPreview').textContent = this.value.toUpperCase() || 'YOUR NAME'"/>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Expiry (MM/YY)</label>
+            <input type="text" id="cardExp" maxlength="5" placeholder="MM/YY" oninput="formatExpiry(this); document.getElementById('cardExpPreview').textContent = this.value || 'MM/YY'"/>
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="password" id="cardCvv" maxlength="3" placeholder="•••"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- COD -->
+      <div class="pay-panel hidden" id="panel-cod">
+        <div class="cod-box">
+          <i class="fa-solid fa-money-bill-wave"></i>
+          <h4>Cash on Delivery</h4>
+          <p>Pay with cash when your order is delivered. Our delivery agent will collect the amount at your doorstep.</p>
+          <div class="cod-note"><i class="fa-solid fa-circle-info"></i> Please keep exact change ready.</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary full-width place-order-btn" onclick="placeOrder()">
+      <i class="fa-solid fa-shield-halved"></i> Place Order Securely
+    </button>
+    <p class="secure-note"><i class="fa-solid fa-lock"></i> 256-bit SSL Encrypted · Your data is safe</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 FutureCare. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  updateCartBadge();
+  updateAuthNav();
+  renderPaymentSummary();
+
+  let selectedPayMethod = 'upi';
+
+  function switchPay(method, btn) {
+    selectedPayMethod = method;
+    document.querySelectorAll('.pay-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pay-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('panel-' + method).classList.remove('hidden');
+  }
+
+  function formatCard(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,16);
+    el.value = v.replace(/(.{4})/g,'$1 ').trim();
+  }
+
+  function formatExpiry(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,4);
+    if(v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2);
+    el.value = v;
+  }
+
+  function placeOrder() {
+    const name = document.getElementById('dlvName').value.trim();
+    const phone = document.getElementById('dlvPhone').value.trim();
+    const address = document.getElementById('dlvAddress').value.trim();
+    if(!name || !phone || !address) { alert('Please fill in all delivery details.'); return; }
+    if(selectedPayMethod === 'upi') {
+      const upiId = document.getElementById('upiId').value.trim();
+      // UPI validation skipped for MVP
+    }
+    if(selectedPayMethod === 'card') {
+      const cn = document.getElementById('cardNum').value.trim();
+      const ch = document.getElementById('cardHolder').value.trim();
+      const ce = document.getElementById('cardExp').value.trim();
+      const cv = document.getElementById('cardCvv').value.trim();
+      if(!cn||!ch||!ce||!cv){ alert('Please fill in all card details.'); return; }
+    }
+    saveOrder({ name, phone, address, payMethod: selectedPayMethod });
+    window.location.href = 'success.html';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FutureCare – Medical Equipment Store</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon">
+      <i class="fa-solid fa-heart-pulse"></i>
+    </div>
+    <span class="brand-name">Future<span class="brand-accent">Care</span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="orders.html">My Orders</a></li>
+    <li><a href="cart.html" class="cart-link">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a></li>
+    <li id="authNavItem"><a href="login.html" class="btn-nav-login">Login</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Trusted Medical Supplies</div>
+    <h1>Your Health,<br/><span class="highlight">Our Priority</span></h1>
+    <p>Premium medical equipment delivered to your doorstep. Wheelchairs, oxygen masks, rehabilitation aids and more — all without a prescription.</p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#categories" class="btn-secondary">Browse Categories</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>500+</span><p>Products</p></div>
+      <div class="stat"><span>10k+</span><p>Happy Patients</p></div>
+      <div class="stat"><span>24/7</span><p>Support</p></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-img-card">
+      <div class="pulse-ring"></div>
+      <i class="fa-solid fa-wheelchair hero-icon"></i>
+      <div class="floating-badge fb1"><i class="fa-solid fa-check-circle"></i> ISO Certified</div>
+      <div class="floating-badge fb2"><i class="fa-solid fa-truck"></i> Fast Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <h2>Browse Categories</h2>
+    <p>Find the right equipment for your needs</p>
+  </div>
+  <div class="categories-grid">
+    <a href="products.html?cat=mobility" class="cat-card">
+      <div class="cat-icon"><i class="fa-solid fa-wheelchair"></i></div>
+      <h3>Mobility Aids</h3>
+      <p>Wheelchairs, walkers, crutches</p>
+    </a>
+    <a href="products.html?cat=respiratory" class="cat-card">
+      <div class="cat-icon"><i class="fa-solid fa-lungs"></i></div>
+      <h3>Respiratory</h3>
+      <p>Oxygen masks, nebulizers</p>
+    </a>
+    <a href="products.html?cat=monitoring" class="cat-card">
+      <div class="cat-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <h3>Monitoring</h3>
+      <p>BP monitors, oximeters</p>
+    </a>
+    <a href="products.html?cat=ortho" class="cat-card">
+      <div class="cat-icon"><i class="fa-solid fa-bone"></i></div>
+      <h3>Orthopedic</h3>
+      <p>Braces, supports, splints</p>
+    </a>
+    <a href="products.html?cat=homecare" class="cat-card">
+      <div class="cat-icon"><i class="fa-solid fa-house-medical"></i></div>
+      <h3>Home Care</h3>
+      <p>Hospital beds, commodes</p>
+    </a>
+    <a href="products.html?cat=firstaid" class="cat-card">
+      <div class="cat-icon"><i class="fa-solid fa-kit-medical"></i></div>
+      <h3>First Aid</h3>
+      <p>Kits, bandages, gloves</p>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured">
+  <div class="section-header">
+    <h2>Featured Products</h2>
+    <p>Top picks for your health & wellbeing</p>
+  </div>
+  <div class="products-grid" id="featuredGrid"></div>
+  <div class="center-btn">
+    <a href="products.html" class="btn-primary">View All Products <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="section-header light">
+    <h2>Why Choose FutureCare?</h2>
+    <p>We are committed to your health and comfort</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <i class="fa-solid fa-certificate"></i>
+      <h3>Certified Quality</h3>
+      <p>All products are ISO & CE certified for safety and performance.</p>
+    </div>
+    <div class="why-card">
+      <i class="fa-solid fa-truck-fast"></i>
+      <h3>Fast Delivery</h3>
+      <p>Same-day delivery available across Qatar for urgent needs.</p>
+    </div>
+    <div class="why-card">
+      <i class="fa-solid fa-headset"></i>
+      <h3>Expert Support</h3>
+      <p>Our healthcare advisors are available 24/7 to guide you.</p>
+    </div>
+    <div class="why-card">
+      <i class="fa-solid fa-rotate-left"></i>
+      <h3>Easy Returns</h3>
+      <p>Hassle-free 30-day returns on all eligible products.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-icon sm"><i class="fa-solid fa-heart-pulse"></i></div>
+      <span class="brand-name">Future<span class="brand-accent">Care</span></span>
+      <p>Your trusted partner for medical equipment in Qatar. Quality, care & comfort — delivered.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="orders.html">My Orders</a>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-phone"></i> +974 4000 0000</p>
+      <p><i class="fa-solid fa-envelope"></i> support@futurecare.qa</p>
+      <p><i class="fa-solid fa-location-dot"></i> Doha, Qatar</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FutureCare. All rights reserved. | Medical equipment without prescription.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  renderFeaturedProducts();
+  updateCartBadge();
+  updateAuthNav();
+</script>
+</body>
+</html>
